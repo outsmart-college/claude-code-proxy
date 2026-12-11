@@ -20,6 +20,7 @@ pub const ALLOWED_MODELS: &[&str] = &[
     "gpt-6.1-sol",
     "gpt-6.2-astra",
     "gpt-6.2-sol",
+    "gpt-6.3-astra",
 ];
 
 pub const MODEL_ALIASES: &[(&str, &str)] = &[
@@ -135,6 +136,7 @@ pub fn uses_responses_lite(model: &str) -> bool {
             | "gpt-6.1-sol"
             | "gpt-6.2-astra"
             | "gpt-6.2-sol"
+            | "gpt-6.3-astra"
     )
 }
 
@@ -217,7 +219,13 @@ mod tests {
 
     #[test]
     fn gpt_6_sol_fast_adds_priority() {
-        for model in ["gpt-6-sol", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"] {
+        for model in [
+            "gpt-6-sol",
+            "gpt-6.1-sol",
+            "gpt-6.2-astra",
+            "gpt-6.2-sol",
+            "gpt-6.3-astra",
+        ] {
             let r = resolve_model_request(&format!("{model}-fast"));
             assert_eq!(r.model, model);
             assert_eq!(r.service_tier, Some(ServiceTier::Priority));
@@ -231,6 +239,7 @@ mod tests {
         assert!(uses_responses_lite("gpt-6.1-sol"));
         assert!(uses_responses_lite("gpt-6.2-astra"));
         assert!(uses_responses_lite("gpt-6.2-sol"));
+        assert!(uses_responses_lite("gpt-6.3-astra"));
     }
 
     #[test]
@@ -250,6 +259,7 @@ mod tests {
         assert!(assert_allowed_model("gpt-6.1-sol").is_ok());
         assert!(assert_allowed_model("gpt-6.2-astra").is_ok());
         assert!(assert_allowed_model("gpt-6.2-sol").is_ok());
+        assert!(assert_allowed_model("gpt-6.3-astra").is_ok());
     }
 
     #[test]
